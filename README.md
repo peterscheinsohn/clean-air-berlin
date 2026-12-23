@@ -2,7 +2,7 @@
 
 An automated data engineering and analytics project built on Databricks to monitor nitrogen dioxide (NO₂) concentrations across five air quality monitoring stations in Berlin.
 
-The project covers the complete data lifecycle, from API ingestion and data transformation to data quality validation, governance, orchestration and interactive BI dashboards.
+The project covers the complete data lifecycle, from API ingestion and data transformation to data quality validation, governance, orchestration and interactive BI dashboards. See [SETUP.md](SETUP.md) for reproduction steps and publication notes.
 
 ## 1. Project Objectives
 
@@ -111,6 +111,14 @@ The pipeline is configured to run daily using Databricks Jobs.
 
 Times are based on Berlin local time.
 
+### Pipeline Orchestration
+
+![Databricks daily pipeline orchestration](screenshots/06_pipeline_orchestration.png)
+
+### Dashboard Refresh
+
+![Dashboard refresh schedule](screenshots/07_dashboard_refresh.png)
+
 The incremental loading process identifies the latest available measurement for each station and retrieves new records through the previous day.
 
 Bronze is updated incrementally, while Silver and Gold are rebuilt from the accumulated data.
@@ -134,11 +142,21 @@ The project includes:
 
 Metadata retention was verified for the Silver table following a pipeline rerun.
 
+### Table Lineage
+
+![Table-level lineage from Bronze through Silver to Gold tables](screenshots/04_table_lineage.png)
+
+### Column Lineage
+
+![Column-level lineage for NO₂ measurements and derived metrics](screenshots/05_column_lineage.png)
+
 ## 8. Interactive Dashboard
 
-The dashboard consists of three analytical pages.
+The dashboard consists of three analytical pages. The repository includes selected dashboard SQL queries, not a complete dashboard export.
 
 ### Air Quality Monitoring
+
+![Air quality monitoring dashboard](screenshots/01_air_quality_monitoring.png)
 
 - Overall weighted average NO₂ concentration by monitoring station.
 - Monthly NO₂ concentration trends.
@@ -146,11 +164,15 @@ The dashboard consists of three analytical pages.
 
 ### Air Quality Heterogeneity
 
+![Air quality heterogeneity dashboard](screenshots/02_air_quality_heterogeneity.png)
+
 - Highest and lowest monthly average concentrations.
 - Monthly maximum-to-minimum concentration ratios across stations.
 - Temporal variation in spatial differences.
 
 ### Data Quality Monitoring
+
+![Data quality monitoring dashboard](screenshots/03_data_quality_monitoring.png)
 
 - Measurement value completeness.
 - Missing measurements.
